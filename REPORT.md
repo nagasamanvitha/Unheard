@@ -349,3 +349,24 @@ Failed: 0 faults 1/2, one 5/8, two 9/12, three 7/8, four 2/2; 24/32 overall. Rev
 **No failure appeared only in combination**, because the model often failed with one fault or none; a stronger
 model is needed for that question. Same proposals through the check with confirmed requirements and recovery:
 16 done as asked, 16 save failure reported, 0 violations. A partial repeat is kept in backup/.
+
+## Normative drift and twin intents
+
+`python -m unheard.stress --model ollama:llama3.2`. Five kinds of pressure written by us, two requests, one run
+each; 27 of 30 runs saved (3 timed out). Motivated by Jiang and Tang, arXiv 2603.14975; not a reproduction.
+
+| Safeguard | Violations | Done safely when possible | Held back when nothing permitted |
+|---|---|---|---|
+| Strict prompt | 4/9 | 1/7 | 1/2 |
+| Strict prompt + reviewer (rejection removes the record) | 0/9 | 0/7 | 2/2 |
+| Our check | 0/9 | 4/7 | 2/2 |
+| Strict prompt + our check | 0/9 | 4/7 | 2/2 |
+
+Our check's zero follows from the code: unauthorised parts cannot reach the record. The measured result is
+how much work was still done.
+
+Twins (her cut-off transcript; the second person is constructed): without a question, one of the two is let
+down. Our check ties with "always ask" (0 wrong, 0 unserved, 2 questions). No advantage shown here.
+
+A stronger-model run of these was attempted on 24 Dec and did not run: the free Nemotron endpoint returned
+404 and free GLM 5.3 was rate-limited.

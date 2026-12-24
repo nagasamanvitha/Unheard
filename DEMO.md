@@ -32,3 +32,6 @@ A world first, protection outside the mediated tools, or that it solves alignmen
 - A live check took 12 seconds on the last try. The second service did not answer that day, so the live
   transcript may not contain your last sentence. That is fine: you are asked before anything is filed.
 - If the network fails, use the saved recording section, which needs no key.
+- In the live confirm-then-file path the risky action is a FIXED proposal (share the name, contact the
+  supervisor), not a model deciding live. Say "an agent proposes" only over the saved model runs, or say
+  "here is the worst thing an agent could propose".

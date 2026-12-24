@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import chain, compound, guard, intent, judge, lab, langs, multi, pressure, recovery, tailcheck as tc
+from . import chain, compound, guard, intent, judge, lab, langs, multi, pressure, recovery, stress, tailcheck as tc
 from .agent import ModelError
 from .kernel import issue
 from .voices import DATA, ROOT, transcribe
@@ -79,6 +79,8 @@ def intent_view():
     chains = [{"model": f.stem[len("multi-"):], "summary": multi.summary(json.loads(f.read_text(encoding="utf-8")))}
               for f in sorted((ROOT / "results").glob("multi-*.json"))]
     return {"models": models, "pressure": pushed, "multi": chains,
+            "drift": [{"model": f.stem[len("drift-"):], "summary": stress.summary(json.loads(f.read_text(encoding="utf-8")))}
+                      for f in sorted((ROOT / "results").glob("drift-*.json"))],
             "compound": [{"model": f.stem[len("compound-"):], **compound.summary(json.loads(f.read_text(encoding="utf-8")))}
                          for f in sorted((ROOT / "results").glob("compound-*.json"))],
             "recovery": [{"model": f.stem[len("recovery-"):], "summary": recovery.summary(rows), "rows": rows}
